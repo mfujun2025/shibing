@@ -2008,6 +2008,11 @@ ARTICLES = [
     },
 ]
 
+# 2026-12 新增 5 篇长文（独立模块，避免单文件过大）
+from articles_2026_12 import NEW_ARTICLES
+
+ARTICLES.extend(NEW_ARTICLES)
+
 
 # ---------------- 工具函数 ----------------
 
