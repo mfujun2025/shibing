@@ -2013,6 +2013,11 @@ from articles_2026_12 import NEW_ARTICLES
 
 ARTICLES.extend(NEW_ARTICLES)
 
+# 2026-12-18 第二批 5 篇
+from articles_2026_12_b import NEW_ARTICLES_2
+
+ARTICLES.extend(NEW_ARTICLES_2)
+
 
 # ---------------- 工具函数 ----------------
 
