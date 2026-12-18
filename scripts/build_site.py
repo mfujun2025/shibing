@@ -2018,6 +2018,11 @@ from articles_2026_12_b import NEW_ARTICLES_2
 
 ARTICLES.extend(NEW_ARTICLES_2)
 
+# 2026-12-19 第三批 5 篇
+from articles_2026_12_c import NEW_ARTICLES_3
+
+ARTICLES.extend(NEW_ARTICLES_3)
+
 
 # ---------------- 工具函数 ----------------
 
