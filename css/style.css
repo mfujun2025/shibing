@@ -79,7 +79,7 @@ a:hover { color: var(--leaf-dark); }
 /* ---------- Hero ---------- */
 .hero { padding: 18px 0 4px; }
 .hero-card {
-  position: relative; border-radius: var(--radius); overflow: hidden;
+  display: block; position: relative; border-radius: var(--radius); overflow: hidden;
   box-shadow: var(--shadow);
 }
 .hero-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -92,7 +92,7 @@ a:hover { color: var(--leaf-dark); }
 .hero-mask h1 { margin: 0 0 4px; font-family: var(--serif); font-weight: 900; font-size: 20px; line-height: 1.35; }
 .hero-mask .hero-excerpt { margin: 0 0 8px; font-size: 13px; opacity: 0.92; display: none; }
 .hero-mask .hero-date { font-size: 12px; opacity: 0.8; }
-.hero-mask a.hero-more {
+.hero-mask .hero-more {
   display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #fff;
   border-bottom: 2px solid var(--gold); padding-bottom: 2px;
 }
@@ -257,6 +257,37 @@ a:hover { color: var(--leaf-dark); }
 @media (min-width: 980px) {
   .grid-news { grid-template-columns: repeat(3, 1fr); }
   .brand-name { font-size: 28px; }
+}
+
+/* ---------- 分页 ---------- */
+.pagination {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 8px; margin: 26px 0 6px;
+}
+.pagination a,
+.pagination .pg {
+  min-width: 40px; height: 40px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink);
+  font-size: 14px; line-height: 1; box-shadow: var(--shadow);
+}
+.pagination a:hover { border-color: var(--persimmon); color: var(--persimmon-dark); }
+.pagination .is-current {
+  background: var(--persimmon); border-color: var(--persimmon);
+  color: #fff; font-weight: 700;
+}
+.pagination .is-disabled { opacity: 0.4; }
+.pagination .page-info {
+  border: 0; background: none; box-shadow: none;
+  color: var(--ink-soft); font-size: 13px; padding: 0 4px;
+}
+.pagination .page-ends { font-weight: 700; }
+
+@media (max-width: 560px) {
+  .pagination a,
+  .pagination .pg { min-width: 36px; height: 36px; padding: 0 9px; font-size: 13px; }
+  .pagination .page-info { width: 100%; order: 9; }
 }
 
 @media (prefers-reduced-motion: reduce) {

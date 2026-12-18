@@ -2072,7 +2072,7 @@ def render_body(blocks):
 FAVICON_DATA = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3.2c-.8 0-1.5.6-1.6 1.4-.1.9-.2 1.6-.2 2.5-.2.2-.4.4-.7.6-2.4.4-4.4 1.7-5.6 3.6-1.2 2-1.5 4.5-.8 6.8.8 2.6 2.7 4.8 5.2 6.1 1 .5 2.1.8 3.2.8s2.2-.3 3.2-.8c2.5-1.3 4.4-3.5 5.2-6.1.7-2.3.4-4.8-.8-6.8-1.2-1.9-3.2-3.2-5.6-3.6-.3-.2-.5-.4-.7-.6 0-.9-.1-1.6-.2-2.5-.1-.8-.8-1.4-1.6-1.4z' fill='%23c4501f'/%3E%3Ccircle cx='12' cy='11.5' r='2.6' fill='%23e8884f' opacity='0.8'/%3E%3C/svg%3E"
 
 
-def head(title, desc, canonical, prefix="", jsonld=""):
+def head(title, desc, canonical, prefix="", jsonld="", links=""):
     return (
         "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n"
         "<meta charset=\"utf-8\">\n"
@@ -2082,6 +2082,7 @@ def head(title, desc, canonical, prefix="", jsonld=""):
         '<meta name="description" content="' + esc(desc) + '">\n'
         '<meta name="keywords" content="柿饼,柿饼资讯,柿饼产地,柿饼价格,柿饼营养价值,柿饼做法">\n'
         '<link rel="canonical" href="' + esc(canonical) + '">\n'
+        + links +
         '<meta property="og:type" content="website">\n'
         '<meta property="og:site_name" content="' + esc(SITE_NAME) + '">\n'
         '<meta property="og:title" content="' + esc(title) + '">\n'
@@ -2209,91 +2210,175 @@ def news_card(a, prefix):
 
 # ---------------- 页面渲染 ----------------
 
-def render_index():
-    arts = sorted_arts()
-    featured = arts[0]
-    hero = (
-        '<section class="hero">\n'
-        '<div class="container">\n'
-        '<a class="hero-card" href="' + art_url(featured["slug"]) + '">\n'
-        '<img src="' + featured["cover"] + '" alt="' + esc(featured["title"]) + '">\n'
-        '<div class="hero-mask">\n'
-        '<span class="tag">' + cat_of(featured)["name"] + "</span>\n"
-        "<h1>" + esc(featured["title"]) + "</h1>\n"
-        '<p class="hero-excerpt">' + esc(featured["summary"]) + "</p>\n"
-        '<span class="hero-date">' + fmt_date(featured["date"]) + ' · <span class="hero-more">阅读全文</span></span>\n'
-        "</div>\n</a>\n</div>\n</section>\n"
-    )
+PAGE_SIZE = 12
+SITE_UPDATED = "2026-12-18"
 
-    tiles = []
-    for c, meta in CATS.items():
-        tiles.append(
-            '<a class="cat-tile" href="category-' + c + '.html"><span class="tile-count">' + str(len(arts_of(c))) + "篇</span>"
-            '<span class="tile-name">' + meta["name"] + "</span>"
-            '<p class="tile-desc">' + meta["desc"] + "</p></a>\n"
+
+def page_count(n):
+    return max(1, (n + PAGE_SIZE - 1) // PAGE_SIZE)
+
+
+def slice_page(items, page):
+    start = (page - 1) * PAGE_SIZE
+    return items[start:start + PAGE_SIZE]
+
+
+def list_page_url(page):
+    return "index.html" if page == 1 else "page-" + str(page) + ".html"
+
+
+def cat_page_url(cat, page):
+    return ("category-" + cat + ".html") if page == 1 else ("category-" + cat + "-" + str(page) + ".html")
+
+
+def pagination_html(current, total, url_fn):
+    if total <= 1:
+        return ""
+    out = ['<nav class="pagination" aria-label="分页导航">']
+    if current > 1:
+        out.append('<a href="' + url_fn(current - 1) + '" rel="prev">上一页</a>')
+    else:
+        out.append('<span class="pg is-disabled">上一页</span>')
+    for p in range(1, total + 1):
+        if p == current:
+            out.append('<span class="pg is-current" aria-current="page">' + str(p) + "</span>")
+        else:
+            out.append('<a href="' + url_fn(p) + '">' + str(p) + "</a>")
+    if current < total:
+        out.append('<a href="' + url_fn(current + 1) + '" rel="next">下一页</a>')
+    else:
+        out.append('<span class="pg is-disabled">下一页</span>')
+    out.append('<span class="pg page-info">第 ' + str(current) + " / " + str(total) + " 页</span>")
+    out.append("</nav>\n")
+    return "".join(out)
+
+
+def rel_links(current, total, url_fn):
+    s = ""
+    if current > 1:
+        s += '<link rel="prev" href="' + esc(DOMAIN + "/" + url_fn(current - 1)) + '">\n'
+    if current < total:
+        s += '<link rel="next" href="' + esc(DOMAIN + "/" + url_fn(current + 1)) + '">\n'
+    return s
+
+
+def render_index(page=1):
+    arts = sorted_arts()
+    total_pages = page_count(len(arts))
+    cur = min(max(1, page), total_pages)
+    chunk = slice_page(arts, cur)
+    cards = "".join(news_card(a, "") for a in chunk)
+    pager = pagination_html(cur, total_pages, list_page_url)
+
+    if cur == 1:
+        featured = arts[0]
+        hero = (
+            '<section class="hero">\n'
+            '<div class="container">\n'
+            '<a class="hero-card" href="' + art_url(featured["slug"]) + '">\n'
+            '<img src="' + featured["cover"] + '" alt="' + esc(featured["title"]) + '">\n'
+            '<div class="hero-mask">\n'
+            '<span class="tag">' + cat_of(featured)["name"] + "</span>\n"
+            "<h1>" + esc(featured["title"]) + "</h1>\n"
+            '<p class="hero-excerpt">' + esc(featured["summary"]) + "</p>\n"
+            '<span class="hero-date">' + fmt_date(featured["date"]) + ' · <span class="hero-more">阅读全文</span></span>\n'
+            "</div>\n</a>\n</div>\n</section>\n"
         )
 
-    cards = "".join(news_card(a, "") for a in arts)
+        tiles = []
+        for c, meta in CATS.items():
+            tiles.append(
+                '<a class="cat-tile" href="category-' + c + '.html"><span class="tile-count">' + str(len(arts_of(c))) + "篇</span>"
+                '<span class="tile-name">' + meta["name"] + "</span>"
+                '<p class="tile-desc">' + meta["desc"] + "</p></a>\n"
+            )
 
-    spot_arts = [next(a for a in arts if a["slug"] == "fuping-shibing"), next(a for a in arts if a["slug"] == "gongcheng-yueshi")]
-    spots = "".join(
-        '<a class="spot-card" href="' + art_url(a["slug"]) + '"><img src="' + a["cover"] + '" alt="' + esc(a["title"]) + '" loading="lazy">'
-        '<div class="spot-mask"><span class="tag">' + cat_of(a)["name"] + "</span>"
-        "<h3>" + esc(a["title"]) + "</h3><p>" + esc(a["summary"]) + "</p></div></a>\n"
-        for a in spot_arts
-    )
+        spot_arts = [next(a for a in arts if a["slug"] == "fuping-shibing"), next(a for a in arts if a["slug"] == "gongcheng-yueshi")]
+        spots = "".join(
+            '<a class="spot-card" href="' + art_url(a["slug"]) + '"><img src="' + a["cover"] + '" alt="' + esc(a["title"]) + '" loading="lazy">'
+            '<div class="spot-mask"><span class="tag">' + cat_of(a)["name"] + "</span>"
+            "<h3>" + esc(a["title"]) + "</h3><p>" + esc(a["summary"]) + "</p></div></a>\n"
+            for a in spot_arts
+        )
 
-    body = (
-        hero
-        + '<section class="section"><div class="container">\n'
-        '<div class="section-head"><div><span class="kicker">COLUMNS</span><h2 class="section-title">栏目速览</h2></div></div>\n'
-        '<div class="cat-tiles">' + "".join(tiles) + "</div>\n</div></section>\n"
-        + '<section class="section"><div class="container">\n'
-        '<div class="section-head"><div><span class="kicker">NEWS</span><h2 class="section-title">最新资讯</h2></div>'
-        '<a class="section-more" href="category-xingye.html">更多资讯</a></div>\n'
-        '<div class="grid-news">' + cards + "</div>\n</div></section>\n"
-        + '<section class="section"><div class="container">\n'
-        '<div class="section-head"><div><span class="kicker">ORIGIN</span><h2 class="section-title">产地特写</h2></div></div>\n'
-        '<div class="spot-grid">' + spots + "</div>\n</div></section>\n"
-        + '<section class="section"><div class="container">\n'
-        '<div class="about-band">\n'
-        "<h2>关于柿饼资讯网</h2>\n"
-        "<p>柿饼资讯网（柿饼.cn）专注于柿饼领域的原创资讯：行业趋势、产区故事、行情分析、养生知识与美食做法。我们坚持内容真实、来源可溯，为读者提供有价值的柿饼信息。</p>\n"
-        '<a class="btn" href="about.html">了解更多</a>\n'
-        "</div>\n</div></section>\n"
-    )
+        body = (
+            hero
+            + '<section class="section"><div class="container">\n'
+            '<div class="section-head"><div><span class="kicker">COLUMNS</span><h2 class="section-title">栏目速览</h2></div></div>\n'
+            '<div class="cat-tiles">' + "".join(tiles) + "</div>\n</div></section>\n"
+            + '<section class="section"><div class="container">\n'
+            '<div class="section-head"><div><span class="kicker">NEWS</span><h2 class="section-title">最新资讯</h2></div>'
+            '<span class="section-more">共 ' + str(len(arts)) + ' 篇</span></div>\n'
+            '<div class="grid-news">' + cards + "</div>\n"
+            + pager + "</div></section>\n"
+            + '<section class="section"><div class="container">\n'
+            '<div class="section-head"><div><span class="kicker">ORIGIN</span><h2 class="section-title">产地特写</h2></div></div>\n'
+            '<div class="spot-grid">' + spots + "</div>\n</div></section>\n"
+            + '<section class="section"><div class="container">\n'
+            '<div class="about-band">\n'
+            "<h2>关于柿饼资讯网</h2>\n"
+            "<p>柿饼资讯网（柿饼.cn）专注于柿饼领域的原创资讯：行业趋势、产区故事、行情分析、养生知识与美食做法。我们坚持内容真实、来源可溯，为读者提供有价值的柿饼信息。</p>\n"
+            '<a class="btn" href="about.html">了解更多</a>\n'
+            "</div>\n</div></section>\n"
+        )
+        title = SITE_NAME + "｜柿饼行业资讯·产地·行情·养生·吃法"
+        desc = "柿饼资讯网（柿饼.cn）：专注柿饼行业资讯、产地动态（富平、恭城等）、市场行情、健康养生与美食食谱，每天更新柿饼相关知识。"
+        canonical = DOMAIN + "/"
+    else:
+        body = (
+            '<section class="cat-head"><div class="container">\n'
+            '<nav class="breadcrumb"><a href="index.html">首页</a> › <span>最新资讯</span></nav>\n'
+            "<h1>最新资讯</h1>\n"
+            "<p>本站共 " + str(len(arts)) + " 篇原创柿饼资讯，按发布时间倒序排列 · 第 " + str(cur) + " / " + str(total_pages) + " 页</p>\n"
+            "</div></section>\n"
+            '<section class="section"><div class="container">\n'
+            '<div class="grid-news">' + cards + "</div>\n"
+            + pager + "</div></section>\n"
+        )
+        title = "最新资讯 第" + str(cur) + "页｜" + SITE_NAME + "｜柿饼行业资讯"
+        desc = "柿饼资讯网最新资讯第" + str(cur) + "页，收录柿饼产地动态、市场行情、健康养生与美食食谱，全站共 " + str(len(arts)) + " 篇原创内容。"
+        canonical = DOMAIN + "/page-" + str(cur) + ".html"
 
-    page = (
-        head(SITE_NAME + "｜柿饼行业资讯·产地·行情·养生·吃法",
-             "柿饼资讯网（柿饼.cn）：专注柿饼行业资讯、产地动态（富平、恭城等）、市场行情、健康养生与美食食谱，每天更新柿饼相关知识。",
-             DOMAIN + "/", "", jsonld_website())
+    return (
+        head(title, desc, canonical, "", jsonld_website(), rel_links(cur, total_pages, list_page_url))
         + header_html("")
         + "<main>" + body + "</main>\n"
         + footer_html("")
         + "</body>\n</html>\n"
     )
-    return page
 
 
-def render_category(cat):
+def render_category(cat, page=1):
     meta = CATS[cat]
     arts = arts_of(cat)
-    cards = "".join(news_card(a, "") for a in arts)
+    total_pages = page_count(len(arts))
+    cur = min(max(1, page), total_pages)
+    chunk = slice_page(arts, cur)
+    cards = "".join(news_card(a, "") for a in chunk)
+    pager = pagination_html(cur, total_pages, lambda p: cat_page_url(cat, p))
+    sub = meta["desc"] if cur == 1 else (meta["desc"] + " · 第 " + str(cur) + " / " + str(total_pages) + " 页")
     body = (
         '<section class="cat-head"><div class="container">\n'
         '<nav class="breadcrumb"><a href="index.html">首页</a> › <span>' + meta["name"] + "</span></nav>\n"
-        "<h1>" + meta["name"] + "</h1>\n<p>" + meta["desc"] + "</p>\n"
+        "<h1>" + meta["name"] + "</h1>\n<p>" + sub + "</p>\n"
         "</div></section>\n"
-        '<section class="section"><div class="container"><div class="grid-news">' + cards + "</div></div></section>\n"
+        '<section class="section"><div class="container"><div class="grid-news">' + cards + "</div>\n"
+        + pager + "</div></section>\n"
     )
-    page = (
-        head(meta["name"] + "｜" + SITE_NAME, meta["name"] + "：" + meta["desc"], DOMAIN + "/category-" + cat + ".html")
+    if cur == 1:
+        title = meta["name"] + "｜" + SITE_NAME
+        canonical = DOMAIN + "/category-" + cat + ".html"
+    else:
+        title = meta["name"] + " 第" + str(cur) + "页｜" + SITE_NAME
+        canonical = DOMAIN + "/category-" + cat + "-" + str(cur) + ".html"
+    return (
+        head(title, meta["name"] + "：" + meta["desc"], canonical, "", "",
+             rel_links(cur, total_pages, lambda p: cat_page_url(cat, p)))
         + header_html("", "category-" + cat + ".html")
         + "<main>" + body + "</main>\n"
         + footer_html("")
         + "</body>\n</html>\n"
     )
-    return page
 
 
 def render_article(a):
@@ -2406,7 +2491,11 @@ def render_sitemap():
     ]
     entries = [("", "index.html", "2026-10-21"), ("", "about.html", "2026-10-21")]
     for c in CATS:
-        entries.append(("", "category-" + c + ".html", "2026-10-21"))
+        entries.append(("", "category-" + c + ".html", SITE_UPDATED))
+        for p in range(2, page_count(len(arts_of(c))) + 1):
+            entries.append(("", "category-" + c + "-" + str(p) + ".html", SITE_UPDATED))
+    for p in range(2, page_count(len(ARTICLES)) + 1):
+        entries.append(("", "page-" + str(p) + ".html", SITE_UPDATED))
     for a in ARTICLES:
         entries.append(("news/", a["slug"] + ".html", a["date"]))
     for path, fn, lastmod in entries:
@@ -2431,9 +2520,13 @@ def main():
             f.write(content)
         print("written:", name)
 
-    w("index.html", render_index())
+    w("index.html", render_index(1))
+    for p in range(2, page_count(len(ARTICLES)) + 1):
+        w("page-" + str(p) + ".html", render_index(p))
     for c in CATS:
-        w("category-" + c + ".html", render_category(c))
+        w("category-" + c + ".html", render_category(c, 1))
+        for p in range(2, page_count(len(arts_of(c))) + 1):
+            w("category-" + c + "-" + str(p) + ".html", render_category(c, p))
     for a in ARTICLES:
         w(os.path.join("news", a["slug"] + ".html"), render_article(a))
     w("about.html", render_about())
