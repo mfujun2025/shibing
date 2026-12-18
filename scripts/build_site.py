@@ -2091,7 +2091,7 @@ def head(title, desc, canonical, prefix="", jsonld="", links=""):
         '<meta property="og:locale" content="zh_CN">\n'
         '<link rel="icon" type="image/svg+xml" href="' + FAVICON_DATA + '">\n'
         '<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">\n'
-        '<link rel="stylesheet" href="' + prefix + 'css/style.css">\n'
+        '<link rel="stylesheet" href="' + prefix + 'css/style.css?v=' + CSS_VER + '">\n'
         + jsonld +
         "</head>\n<body>\n"
     )
@@ -2212,6 +2212,7 @@ def news_card(a, prefix):
 
 PAGE_SIZE = 12
 SITE_UPDATED = "2026-12-18"
+CSS_VER = "20261218"
 
 
 def page_count(n):
