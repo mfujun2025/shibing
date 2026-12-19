@@ -56,6 +56,11 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://xn--9vvp51i.cn/page-5.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://xn--9vvp51i.cn/news/shibing-chanye-qushi.html</loc>
     <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -283,6 +288,31 @@
   <url>
     <loc>https://xn--9vvp51i.cn/news/shibing-jiance-baogao.html</loc>
     <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-baozhuang-baoxian.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-famei-fangkong.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-nianfen-chayi.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-shangchao-jinchang.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-canyin-yuanliao.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
