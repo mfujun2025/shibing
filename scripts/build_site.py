@@ -2033,6 +2033,11 @@ from articles_2026_12_e import NEW_ARTICLES_5
 
 ARTICLES.extend(NEW_ARTICLES_5)
 
+# 2026-12-22 第六批 5 篇
+from articles_2026_12_f import NEW_ARTICLES_6
+
+ARTICLES.extend(NEW_ARTICLES_6)
+
 
 # ---------------- 工具函数 ----------------
 
@@ -2226,7 +2231,7 @@ def news_card(a, prefix):
 # ---------------- 页面渲染 ----------------
 
 PAGE_SIZE = 12
-SITE_UPDATED = "2026-12-21"
+SITE_UPDATED = "2026-12-22"
 CSS_VER = "20261218"
 
 
