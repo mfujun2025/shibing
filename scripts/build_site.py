@@ -2038,6 +2038,21 @@ from articles_2026_12_f import NEW_ARTICLES_6
 
 ARTICLES.extend(NEW_ARTICLES_6)
 
+# 2026-12-23 第七批（网店资质、私域复购）
+from articles_2026_12_g import NEW_ARTICLES_7
+
+ARTICLES.extend(NEW_ARTICLES_7)
+
+# 2026-12-23 第八批（采购验货、经销商招商）
+from articles_2026_12_h import NEW_ARTICLES_8
+
+ARTICLES.extend(NEW_ARTICLES_8)
+
+# 2026-12-23 第九批（上市时间）
+from articles_2026_12_i import NEW_ARTICLES_9
+
+ARTICLES.extend(NEW_ARTICLES_9)
+
 
 # ---------------- 工具函数 ----------------
 
