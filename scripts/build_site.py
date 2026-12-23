@@ -2053,6 +2053,11 @@ from articles_2026_12_i import NEW_ARTICLES_9
 
 ARTICLES.extend(NEW_ARTICLES_9)
 
+# 2026-12-24 第十批（病虫害、冻害、绿色认证、运动营养、仓储虫害）
+from articles_2026_12_j import NEW_ARTICLES_10
+
+ARTICLES.extend(NEW_ARTICLES_10)
+
 
 # ---------------- 工具函数 ----------------
 
