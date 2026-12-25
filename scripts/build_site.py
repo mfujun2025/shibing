@@ -2058,6 +2058,11 @@ from articles_2026_12_j import NEW_ARTICLES_10
 
 ARTICLES.extend(NEW_ARTICLES_10)
 
+# 2026-12-26 第十一批（柿子果酱果丹皮、柿饼早餐、出霜管理、柿叶茶、儿童柿饼零食）
+from articles_2026_12_k import NEW_ARTICLES_11
+
+ARTICLES.extend(NEW_ARTICLES_11)
+
 
 # ---------------- 工具函数 ----------------
 
