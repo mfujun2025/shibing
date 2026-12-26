@@ -2063,6 +2063,11 @@ from articles_2026_12_k import NEW_ARTICLES_11
 
 ARTICLES.extend(NEW_ARTICLES_11)
 
+# 2026-12-27 第十二批（SC 办证、企业标准、跨境电商、鲜柿采后、副产物利用）
+from articles_2026_12_l import NEW_ARTICLES_12
+
+ARTICLES.extend(NEW_ARTICLES_12)
+
 
 # ---------------- 工具函数 ----------------
 
