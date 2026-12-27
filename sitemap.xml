@@ -46,6 +46,11 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://xn--9vvp51i.cn/category-jiankang-2.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://xn--9vvp51i.cn/category-meishi.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
@@ -87,6 +92,11 @@
   </url>
   <url>
     <loc>https://xn--9vvp51i.cn/page-7.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/page-8.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
   </url>
@@ -493,6 +503,31 @@
   <url>
     <loc>https://xn--9vvp51i.cn/news/shibing-fuchanwu-liyong.html</loc>
     <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-tiandu-chayi.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-chengben-ceshuan.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-daijiagong-oem.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-xiangqingye-zhuanhua.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://xn--9vvp51i.cn/news/shibing-wuranwu-fengxian.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>

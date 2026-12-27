@@ -2068,6 +2068,19 @@ from articles_2026_12_l import NEW_ARTICLES_12
 
 ARTICLES.extend(NEW_ARTICLES_12)
 
+# 2026-12-28 第十三批（甜度差异、单斤成本、代加工 OEM、详情页转化、污染物风险）
+from articles_2026_12_m1 import NEW_ARTICLES_13_1
+from articles_2026_12_m2 import NEW_ARTICLES_13_2
+from articles_2026_12_m3 import NEW_ARTICLES_13_3
+from articles_2026_12_m4 import NEW_ARTICLES_13_4
+from articles_2026_12_m5 import NEW_ARTICLES_13_5
+
+ARTICLES.extend(NEW_ARTICLES_13_1)
+ARTICLES.extend(NEW_ARTICLES_13_2)
+ARTICLES.extend(NEW_ARTICLES_13_3)
+ARTICLES.extend(NEW_ARTICLES_13_4)
+ARTICLES.extend(NEW_ARTICLES_13_5)
+
 
 # ---------------- 工具函数 ----------------
 
