@@ -2081,6 +2081,19 @@ ARTICLES.extend(NEW_ARTICLES_13_3)
 ARTICLES.extend(NEW_ARTICLES_13_4)
 ARTICLES.extend(NEW_ARTICLES_13_5)
 
+# 2026-12-29 第十四批（追溯体系、低糖真相、高接换种、抽检应对、云仓外包）
+from articles_2026_12_29a import NEW_ARTICLES_14_1
+from articles_2026_12_29b import NEW_ARTICLES_14_2
+from articles_2026_12_29c import NEW_ARTICLES_14_3
+from articles_2026_12_29d import NEW_ARTICLES_14_4
+from articles_2026_12_29e import NEW_ARTICLES_14_5
+
+ARTICLES.extend(NEW_ARTICLES_14_1)
+ARTICLES.extend(NEW_ARTICLES_14_2)
+ARTICLES.extend(NEW_ARTICLES_14_3)
+ARTICLES.extend(NEW_ARTICLES_14_4)
+ARTICLES.extend(NEW_ARTICLES_14_5)
+
 
 # ---------------- 工具函数 ----------------
 
@@ -2274,7 +2287,7 @@ def news_card(a, prefix):
 # ---------------- 页面渲染 ----------------
 
 PAGE_SIZE = 12
-SITE_UPDATED = "2026-12-22"
+SITE_UPDATED = "2026-12-29"
 CSS_VER = "20261218"
 
 
