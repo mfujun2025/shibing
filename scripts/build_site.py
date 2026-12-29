@@ -2094,6 +2094,19 @@ ARTICLES.extend(NEW_ARTICLES_14_3)
 ARTICLES.extend(NEW_ARTICLES_14_4)
 ARTICLES.extend(NEW_ARTICLES_14_5)
 
+# 2026-12-30 第十五批（柿漆工艺、添加剂合规、产品拍摄、饮品配方、节气农事历）
+from articles_2026_12_30a import NEW_ARTICLES_15_1
+from articles_2026_12_30b import NEW_ARTICLES_15_2
+from articles_2026_12_30c import NEW_ARTICLES_15_3
+from articles_2026_12_30d import NEW_ARTICLES_15_4
+from articles_2026_12_30e import NEW_ARTICLES_15_5
+
+ARTICLES.extend(NEW_ARTICLES_15_1)
+ARTICLES.extend(NEW_ARTICLES_15_2)
+ARTICLES.extend(NEW_ARTICLES_15_3)
+ARTICLES.extend(NEW_ARTICLES_15_4)
+ARTICLES.extend(NEW_ARTICLES_15_5)
+
 
 # ---------------- 工具函数 ----------------
 
@@ -2287,7 +2300,7 @@ def news_card(a, prefix):
 # ---------------- 页面渲染 ----------------
 
 PAGE_SIZE = 12
-SITE_UPDATED = "2026-12-29"
+SITE_UPDATED = "2026-12-30"
 CSS_VER = "20261218"
 
 
