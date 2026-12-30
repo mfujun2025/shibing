@@ -2107,6 +2107,19 @@ ARTICLES.extend(NEW_ARTICLES_15_3)
 ARTICLES.extend(NEW_ARTICLES_15_4)
 ARTICLES.extend(NEW_ARTICLES_15_5)
 
+# 2026-12-31 第十六批（胃柿石、相克传言、地理标志用标与维权、达人带货、柿饼配茶）
+from articles_2026_12_31a import NEW_ARTICLES_16_1
+from articles_2026_12_31b import NEW_ARTICLES_16_2
+from articles_2026_12_31c import NEW_ARTICLES_16_3
+from articles_2026_12_31d import NEW_ARTICLES_16_4
+from articles_2026_12_31e import NEW_ARTICLES_16_5
+
+ARTICLES.extend(NEW_ARTICLES_16_1)
+ARTICLES.extend(NEW_ARTICLES_16_2)
+ARTICLES.extend(NEW_ARTICLES_16_3)
+ARTICLES.extend(NEW_ARTICLES_16_4)
+ARTICLES.extend(NEW_ARTICLES_16_5)
+
 
 # ---------------- 工具函数 ----------------
 
@@ -2300,7 +2313,7 @@ def news_card(a, prefix):
 # ---------------- 页面渲染 ----------------
 
 PAGE_SIZE = 12
-SITE_UPDATED = "2026-12-30"
+SITE_UPDATED = "2026-12-31"
 CSS_VER = "20261218"
 
 
