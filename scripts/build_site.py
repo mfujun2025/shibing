@@ -2120,6 +2120,11 @@ ARTICLES.extend(NEW_ARTICLES_16_3)
 ARTICLES.extend(NEW_ARTICLES_16_4)
 ARTICLES.extend(NEW_ARTICLES_16_5)
 
+# 2027-01-01 第十七批（流心柿饼的形成原理与不流心排查）
+from articles_2027_01_01 import NEW_ARTICLES_17
+
+ARTICLES.extend(NEW_ARTICLES_17)
+
 
 # ---------------- 工具函数 ----------------
 
@@ -2313,7 +2318,7 @@ def news_card(a, prefix):
 # ---------------- 页面渲染 ----------------
 
 PAGE_SIZE = 12
-SITE_UPDATED = "2026-12-31"
+SITE_UPDATED = "2027-01-01"
 CSS_VER = "20261218"
 
 
