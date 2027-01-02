@@ -2125,6 +2125,11 @@ from articles_2027_01_01 import NEW_ARTICLES_17
 
 ARTICLES.extend(NEW_ARTICLES_17)
 
+# 2027-01-02 第十八批（柿饼夹核桃：家庭做法与商品化）
+from articles_2027_01_02a import NEW_ARTICLES_18
+
+ARTICLES.extend(NEW_ARTICLES_18)
+
 
 # ---------------- 工具函数 ----------------
 
@@ -2318,7 +2323,7 @@ def news_card(a, prefix):
 # ---------------- 页面渲染 ----------------
 
 PAGE_SIZE = 12
-SITE_UPDATED = "2027-01-01"
+SITE_UPDATED = "2027-01-02"
 CSS_VER = "20261218"
 
 
